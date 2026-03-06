@@ -26,6 +26,21 @@ defmodule Refactorex.Refactor.AST do
     |> elem(1)
   end
 
+  def get_end_line(macro) do
+    macro
+    |> Z.zip()
+    |> Z.traverse(0, fn
+      %{node: {_, meta, _}} = zipper, max_line ->
+        if is_nil(meta[:line]),
+          do: {zipper, max_line},
+          else: {zipper, max(max_line, meta[:line])}
+
+      zipper, max_line ->
+        {zipper, max_line}
+    end)
+    |> elem(1)
+  end
+
   def equal?(macro, macro), do: true
 
   def equal?({id, _, _} = macro1, {id, _, _} = macro2),
