@@ -76,6 +76,24 @@ defmodule Refactorex.Refactor.Pipeline.RemovePipeTest do
     )
   end
 
+  test "removes pipe operator when called without parentheses" do
+    assert_refactored(
+      RemovePipe,
+      """
+      arg1
+      |> foo(arg2)
+      #  v
+      |> bar
+      """,
+      """
+      bar(
+        arg1
+        |> foo(arg2)
+      )
+      """
+    )
+  end
+
   test "ignores range without pipes" do
     assert_ignored(
       RemovePipe,
