@@ -15,7 +15,7 @@ defmodule Refactorex.Refactor.Dataflow do
 
   def outer_variables(node) do
     %__MODULE__{}
-    |> recursive_analyze(node)
+    |> analyze_scope(node)
     |> Map.get(:commands)
     |> Stream.map(fn {:use, variable} -> variable end)
     |> Enum.reverse()
